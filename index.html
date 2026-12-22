@@ -1,95 +1,261 @@
-<!DOCTYPE html>
-<html lang="id">
+<!doctype html>
+<html lang="en">
 <head>
-  <!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-PM4FPS94GX"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-
-  gtag('config', 'G-PM4FPS94GX');
-</script>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Game Kotak Cepat</title>
+  <!-- Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-PM4FPS94GX"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-PM4FPS94GX');
+  </script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090b10">
+  <meta name="description" content="Gebe — independent builder exploring the web, software, and ideas that make a difference.">
+  <meta property="og:title" content="Gebe — Builder & Creator">
+  <meta property="og:description" content="I build things for the web, experiment with ideas, and learn by shipping.">
+  <meta property="og:type" content="website">
+  <title>Gebe — Builder & Creator</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
-    body {
-      font-family: sans-serif;
-      background-color: #111;
-      color: white;
-      text-align: center;
-      padding-top: 50px;
-    }
-    #box {
-      width: 100px;
-      height: 100px;
-      background-color: red;
-      position: absolute;
-      display: none;
-      cursor: pointer;
-      border-radius: 10px;
-    }
-    #score {
-      font-size: 24px;
-      margin-top: 20px;
-    }
-    button {
-      padding: 10px 20px;
-      font-size: 16px;
-      margin-top: 30px;
-    }
-    .powered {
-      font-size: 12px;
-      color: gray;
-      margin-top: 100px;
-    }
+    :root{color-scheme:dark;--bg:#090b10;--panel:#10141d;--panel2:#141a25;--line:rgba(190,205,230,.12);--muted:#8d98aa;--text:#f2f5fa;--accent:#a8f078;--cyan:#75d6d0;--mono:"DM Mono",monospace;--sans:"Manrope",sans-serif}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);line-height:1.6;overflow-x:hidden}
+    body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.22;background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);background-size:54px 54px;mask-image:linear-gradient(to bottom,black,transparent 78%);z-index:-1}
+    a{color:inherit;text-decoration:none}.wrap{width:min(1080px,calc(100% - 44px));margin:auto}
+    .nav{height:82px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
+    .brand{display:flex;align-items:center;gap:11px;font-weight:800;letter-spacing:-.04em}.brand-mark{width:34px;height:34px;border:1px solid rgba(168,240,120,.45);border-radius:10px;display:grid;place-items:center;color:var(--accent);font-family:var(--mono);font-size:17px;background:rgba(168,240,120,.07);cursor:pointer;user-select:none}
+    .nav-links{display:flex;gap:28px;color:var(--muted);font-size:13px}.nav-links a:hover,.social a:hover{color:var(--accent)}
+    .eyebrow{font:11px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--accent);display:flex;align-items:center;gap:10px}.eyebrow:before{content:"";width:22px;height:1px;background:var(--accent)}
+    .hero{padding:112px 0 104px;display:grid;grid-template-columns:1fr 280px;gap:60px;align-items:center;min-height:590px}
+    h1{font-size:clamp(58px,9vw,100px);line-height:.98;letter-spacing:-.085em;margin:25px 0 22px;font-weight:800}.name-accent{color:var(--accent)}
+    .intro{max-width:570px;color:#aab4c3;font-size:17px;line-height:1.85}.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
+    .btn{display:inline-flex;align-items:center;gap:10px;padding:12px 17px;border-radius:9px;font-size:13px;font-weight:700;border:1px solid var(--line);transition:.2s}.btn-primary{background:var(--accent);color:#10150c;border-color:var(--accent)}.btn:hover{transform:translateY(-2px)}.btn-secondary:hover{border-color:rgba(168,240,120,.5);color:var(--accent)}
+    .profile-card{border:1px solid var(--line);border-radius:18px;padding:22px;background:linear-gradient(145deg,rgba(23,31,43,.92),rgba(12,16,23,.9));position:relative;overflow:hidden}
+    .profile-card:before{content:"";position:absolute;width:190px;height:190px;border-radius:50%;background:rgba(117,214,208,.09);filter:blur(50px);right:-80px;top:-90px}
+    .avatar{width:76px;height:76px;border-radius:20px;background:linear-gradient(135deg,#a8f078,#75d6d0);display:grid;place-items:center;color:#0c1410;font-size:35px;font-weight:800;letter-spacing:-.08em;margin-bottom:26px}
+    .card-label{font:10px var(--mono);color:var(--muted);letter-spacing:.12em;text-transform:uppercase}.profile-name{font-size:21px;font-weight:800;letter-spacing:-.04em;margin:5px 0}.handle{font:12px var(--mono);color:var(--muted)}
+    .status{display:flex;align-items:center;gap:8px;margin-top:25px;padding-top:17px;border-top:1px solid var(--line);font-size:11px;color:#aab4c3}.dot{width:7px;height:7px;background:var(--accent);border-radius:50%;box-shadow:0 0 12px rgba(168,240,120,.7)}
+    section{padding:76px 0;border-top:1px solid var(--line)}.section-head{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:30px}
+    h2{font-size:clamp(30px,5vw,44px);letter-spacing:-.065em;line-height:1.1;margin:12px 0 0}.section-note{color:var(--muted);font-size:12px;font-family:var(--mono)}
+    .projects{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.project{padding:23px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(145deg,rgba(18,23,33,.92),rgba(12,15,22,.92));min-height:220px;display:flex;flex-direction:column;transition:.22s}.project:hover{transform:translateY(-4px);border-color:rgba(168,240,120,.35)}
+    .project-top{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font:10px var(--mono);text-transform:uppercase;letter-spacing:.1em}.project-icon{width:34px;height:34px;border:1px solid var(--line);border-radius:9px;display:grid;place-items:center;color:var(--accent);font:15px var(--mono)}
+    .project h3{font-size:19px;letter-spacing:-.04em;margin:23px 0 8px}.project p{font-size:12px;color:var(--muted);line-height:1.8;margin:0 0 20px}.project-link{margin-top:auto;color:var(--accent);font:11px var(--mono)}
+    .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:50px}.about-copy{font-size:15px;color:#aab4c3;line-height:1.95;max-width:500px}.stack{display:flex;flex-wrap:wrap;gap:9px;align-content:start}.tag{padding:8px 11px;border:1px solid var(--line);border-radius:7px;color:#b8c2d0;font:11px var(--mono);background:rgba(255,255,255,.02)}
+    .contact{display:flex;justify-content:space-between;align-items:center;gap:30px;padding:35px;border:1px solid rgba(168,240,120,.22);border-radius:16px;background:radial-gradient(ellipse at 100% 0%,rgba(168,240,120,.09),transparent 50%),var(--panel)}
+    .contact h2{margin:8px 0 9px}.contact p{margin:0;color:var(--muted);font-size:13px}
+    footer{padding:28px 0 36px;display:flex;justify-content:space-between;gap:18px;color:var(--muted);font:10px var(--mono);letter-spacing:.04em}
+    .social{display:flex;gap:17px;font:11px var(--mono);color:#c0c9d5}
+    .reveal{opacity:0;transform:translateY(16px);transition:opacity .65s ease,transform .65s ease}.reveal.visible{opacity:1;transform:none}
+    /* hidden game */
+    .game-overlay{position:fixed;inset:0;z-index:1000;display:none;place-items:center;padding:20px;background:rgba(4,6,10,.94);backdrop-filter:blur(14px)}
+    .game-overlay.open{display:grid;animation:gameFade .25s ease}
+    @keyframes gameFade{from{opacity:0}to{opacity:1}}
+    .game-panel{position:relative;width:min(560px,100%);padding:30px;border:1px solid rgba(168,240,120,.25);border-radius:18px;background:linear-gradient(145deg,#151c27,#0c1018);text-align:center;box-shadow:0 24px 100px rgba(0,0,0,.55)}
+    .game-close{position:absolute;right:14px;top:12px;width:36px;height:36px;border:1px solid var(--line);border-radius:9px;background:#171e29;color:var(--text);font-size:20px;cursor:pointer}
+    .game-panel h2{font-size:30px;margin:4px 0 6px}.game-subtitle{color:var(--muted);font-size:13px;margin:0}
+    .game-arena{position:relative;height:min(48vh,330px);min-height:230px;margin:24px 0 12px;border:1px solid var(--line);border-radius:12px;background:rgba(4,7,12,.55);overflow:hidden}
+    #gameBox{position:absolute;width:54px;height:54px;display:none;border:0;border-radius:11px;background:#ff514d;box-shadow:0 0 25px rgba(255,81,77,.28);cursor:pointer;touch-action:manipulation}
+    #gameScore{font:14px var(--mono);color:var(--accent);margin:12px 0}
+    .game-start{border:0;border-radius:9px;padding:12px 20px;background:var(--accent);color:#10150c;font:700 13px var(--sans);cursor:pointer}
+    .game-hint{font:10px var(--mono);color:var(--muted);margin-top:18px}
+    body.game-open{overflow:hidden}
+    @media(max-width:760px){.hero{grid-template-columns:1fr;gap:38px;padding:82px 0 70px;min-height:0}.profile-card{max-width:380px}.projects{grid-template-columns:1fr}.project{min-height:185px}.about-grid{grid-template-columns:1fr;gap:25px}.contact{align-items:flex-start;flex-direction:column}.nav-links{gap:15px}.nav-links a:nth-child(2){display:none}}
+    @media(max-width:430px){.wrap{width:min(100% - 32px,1080px)}.nav{height:70px}.nav-links{font-size:11px;gap:12px}h1{font-size:62px}.intro{font-size:15px}section{padding:58px 0}footer{flex-direction:column}.section-note{display:none}.game-panel{padding:24px 18px}.game-arena{min-height:220px}}
+    @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}.reveal{opacity:1;transform:none}}
   </style>
 </head>
 <body>
-  <h1>Game Kotak Cepat</h1>
-  <p>Klik kotaknya sebelum dia menghilang!</p>
-  <div id="box"></div>
-  <div id="score">Skor: 0</div>
-  <button onclick="startGame()">Mulai Game</button>
+  <header class="wrap nav">
+    <a class="brand" href="#home" aria-label="Gebe home"><span class="brand-mark" id="brandMark" title="A little secret">G.</span><span>gebe<span style="color:var(--accent)">.</span></span></a>
+    <nav class="nav-links" aria-label="Main navigation"><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact ↗</a></nav>
+  </header>
 
-  <p class="powered">Powered by <strong>Cloudflare</strong> and <strong>GitHub</strong></p>
+  <main>
+    <div class="wrap hero" id="home">
+      <div class="reveal">
+        <div class="eyebrow">Independent builder · Indonesia</div>
+        <h1>Hey, I'm<br><span class="name-accent">Gebe.</span></h1>
+        <p class="intro">I build things for the web, experiment with ideas, and learn by shipping. Interested in technology, useful products, and the little details that make the internet better.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#work">Explore my work <span>↘</span></a>
+          <a class="btn btn-secondary" href="https://github.com/gebrann" target="_blank" rel="noreferrer">GitHub ↗</a>
+        </div>
+      </div>
+      <aside class="profile-card reveal" aria-label="Profile card">
+        <div class="avatar">G.</div>
+        <div class="card-label">A little about me</div>
+        <div class="profile-name">Gebe</div>
+        <div class="handle">@g3br4n</div>
+        <div class="status"><span class="dot"></span> Always building something</div>
+      </aside>
+    </div>
+
+    <section id="work">
+      <div class="wrap">
+        <div class="section-head reveal"><div><div class="eyebrow">Selected work</div><h2>Things I've been<br>working on.</h2></div><span class="section-note">01 / PROJECTS</span></div>
+        <div class="projects">
+          <a class="project reveal" href="https://github.com/gebrann/CommonGround" target="_blank" rel="noreferrer">
+            <div class="project-top"><span>Web application</span><span class="project-icon">01</span></div>
+            <h3>CommonGround</h3><p>A lightweight web experience built around small ideas and meaningful impact.</p><span class="project-link">VIEW REPOSITORY ↗</span>
+          </a>
+          <a class="project reveal" href="https://github.com/Pejuank-Rupiah/titipkabar" target="_blank" rel="noreferrer">
+            <div class="project-top"><span>Community project</span><span class="project-icon">02</span></div>
+            <h3>TitipKabar</h3><p>A simple lost-item reporting project designed to make returning belongings easier.</p><span class="project-link">VIEW REPOSITORY ↗</span>
+          </a>
+          <a class="project reveal" href="https://github.com/gebrann/the-untraceables" target="_blank" rel="noreferrer">
+            <div class="project-top"><span>Experiment</span><span class="project-icon">03</span></div>
+            <h3>The Untraceables</h3><p>One of my experiments exploring ideas through code and collaborative tools.</p><span class="project-link">VIEW REPOSITORY ↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="wrap">
+        <div class="section-head reveal"><div><div class="eyebrow">Beyond the screen</div><h2>Curious by default.</h2></div><span class="section-note">02 / ABOUT</span></div>
+        <div class="about-grid">
+          <p class="about-copy reveal">I enjoy turning ideas into working projects — from small web experiments to tools that can help people. I care about keeping things accessible, lightweight, and practical. Most of all, I believe the best way to learn is to build, test, and keep improving.</p>
+          <div class="stack reveal" aria-label="Interests"><span class="tag">Web development</span><span class="tag">Open source</span><span class="tag">Cloud & hosting</span><span class="tag">UI / UX</span><span class="tag">Linux</span><span class="tag">Building in public</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="wrap">
+        <div class="contact reveal">
+          <div><div class="eyebrow">Have something in mind?</div><h2>Let's connect.</h2><p>Find me around the internet or check out what I'm building.</p></div>
+          <a class="btn btn-primary" href="https://www.instagram.com/g3br4n/" target="_blank" rel="noreferrer">Say hello ↗</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <span>© <span id="year"></span> GEBE. BUILT WITH CURIOSITY.</span>
+    <div class="social"><a href="https://github.com/gebrann" target="_blank" rel="noreferrer">GITHUB</a><a href="https://www.instagram.com/g3br4n/" target="_blank" rel="noreferrer">INSTAGRAM</a><a href="https://www.tiktok.com/@midlang23" target="_blank" rel="noreferrer">TIKTOK</a></div>
+  </footer>
+
+  <div class="game-overlay" id="gameOverlay" role="dialog" aria-modal="true" aria-labelledby="gameTitle">
+    <div class="game-panel">
+      <button class="game-close" id="gameClose" type="button" aria-label="Close game">×</button>
+      <div class="eyebrow" style="justify-content:center">You found something from the past</div>
+      <h2 id="gameTitle">Game Kotak Cepat</h2>
+      <p class="game-subtitle">Klik kotaknya sebelum dia menghilang!</p>
+      <div class="game-arena" id="gameArena"><button id="gameBox" type="button" aria-label="Klik kotak merah"></button></div>
+      <div id="gameScore" aria-live="polite">Skor: 0</div>
+      <button class="game-start" id="gameStart" type="button">Mulai Game</button>
+      <p class="game-hint">A tiny game from the archives · Click G. five times to find it</p>
+    </div>
+  </div>
 
   <script>
-    const box = document.getElementById("box");
-    const scoreText = document.getElementById("score");
-    let score = 0;
-    let timer;
+    document.getElementById("year").textContent = new Date().getFullYear();
 
-    function randomPosition() {
-      const x = Math.floor(Math.random() * (window.innerWidth - 100));
-      const y = Math.floor(Math.random() * (window.innerHeight - 100));
-      box.style.left = x + "px";
-      box.style.top = y + "px";
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
+
+    // secret game: click the logo five times
+    const brandMark = document.getElementById("brandMark");
+    const gameOverlay = document.getElementById("gameOverlay");
+    const gameClose = document.getElementById("gameClose");
+    const gameArena = document.getElementById("gameArena");
+    const gameBox = document.getElementById("gameBox");
+    const gameScore = document.getElementById("gameScore");
+    const gameStart = document.getElementById("gameStart");
+    let logoClicks = 0;
+    let logoClickTimer;
+    let score = 0;
+    let gameTimer;
+    let nextBoxTimer;
+    let gameRunning = false;
+
+    brandMark.addEventListener("click", event => {
+      event.preventDefault();
+      logoClicks++;
+      clearTimeout(logoClickTimer);
+      if (logoClicks >= 5) {
+        logoClicks = 0;
+        openGame();
+      } else {
+        logoClickTimer = setTimeout(() => { logoClicks = 0; }, 1800);
+      }
+    });
+
+    function openGame() {
+      gameOverlay.classList.add("open");
+      document.body.classList.add("game-open");
+      gameClose.focus();
+    }
+
+    function stopGame() {
+      gameRunning = false;
+      clearTimeout(gameTimer);
+      clearTimeout(nextBoxTimer);
+      gameBox.style.display = "none";
+      gameStart.textContent = "Main Lagi";
+    }
+
+    function closeGame() {
+      stopGame();
+      gameOverlay.classList.remove("open");
+      document.body.classList.remove("game-open");
+      brandMark.focus();
+    }
+
+    function moveBox() {
+      const maxX = Math.max(0, gameArena.clientWidth - gameBox.offsetWidth);
+      const maxY = Math.max(0, gameArena.clientHeight - gameBox.offsetHeight);
+      gameBox.style.left = Math.floor(Math.random() * (maxX + 1)) + "px";
+      gameBox.style.top = Math.floor(Math.random() * (maxY + 1)) + "px";
     }
 
     function showBox() {
-      randomPosition();
-      box.style.display = "block";
-      timer = setTimeout(() => {
-        box.style.display = "none";
-        showBox(); // muncul lagi
+      if (!gameRunning) return;
+      moveBox();
+      gameBox.style.display = "block";
+      gameTimer = setTimeout(() => {
+        gameBox.style.display = "none";
+        showBox();
       }, 1000);
     }
 
-    box.onclick = () => {
-      clearTimeout(timer);
-      score++;
-      scoreText.textContent = "Skor: " + score;
-      box.style.display = "none";
-      setTimeout(showBox, 300);
-    };
-
     function startGame() {
+      stopGame();
       score = 0;
-      scoreText.textContent = "Skor: 0";
+      gameScore.textContent = "Skor: 0";
+      gameStart.textContent = "Game berjalan...";
+      gameRunning = true;
       showBox();
     }
+
+    gameBox.addEventListener("click", () => {
+      if (!gameRunning) return;
+      clearTimeout(gameTimer);
+      gameBox.style.display = "none";
+      score++;
+      gameScore.textContent = "Skor: " + score;
+      nextBoxTimer = setTimeout(showBox, 300);
+    });
+
+    gameStart.addEventListener("click", startGame);
+    gameClose.addEventListener("click", closeGame);
+    gameOverlay.addEventListener("click", event => {
+      if (event.target === gameOverlay) closeGame();
+    });
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape" && gameOverlay.classList.contains("open")) closeGame();
+    });
   </script>
 </body>
 </html>
